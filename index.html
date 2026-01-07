@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solo Study Tracker</title>
+  <style>
+/* ===== PREMIUM RESEARCH-GRADE UI ===== */
+:root{
+  --bg:#0b0e14;          /* deep graphite */
+  --panel:#121723;       /* premium slate */
+  --panel-soft:#151b2b;
+  --border:#1f2533;      /* hairline borders */
+  --accent:#6aa9ff;      /* restrained blue */
+  --accent-dim:#3b5ea8;
+  --text:#eef1f6;        /* near-white */
+  --muted:#a3adbd;       /* secondary text */
+}
+*{
+  box-sizing:border-box;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 600px at 10% -10%,rgba(106,169,255,.06),transparent 40%),
+    radial-gradient(1000px 500px at 90% 110%,rgba(59,94,168,.05),transparent 45%),
+    linear-gradient(180deg,#090c12,#0b0e14);
+  color:var(--text);
+  overflow-x:hidden; /* stop horizontal moving */
+}
+header{
+  padding:32px 48px 28px;
+  border-bottom:1px solid var(--border);
+}
+header h1{
+  margin:0;
+  font-size:20px;
+  font-weight:600;
+  letter-spacing:.2px;
+}
+header p{
+  margin:6px 0 0;
+  font-size:13px;
+  color:var(--muted);
+}
+main{
+  padding:20px 16px 28px; /* reduced for mobile */
+  display:grid;
+  grid-template-columns:1fr; /* force single column on mobile */
+  gap:16px; /* less gap */
+}
+@media (min-width:768px){
+  main{
+    padding:40px 48px 56px;
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+    gap:32px;
+  }
+}
+.card{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.02),transparent 40%),
+    var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px 26px 26px;
+}
+.card h2{
+  margin:0 0 16px;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.3px;
+  color:var(--accent);
+}
+.chapter{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 0;
+  font-size:13px;
+  border-bottom:1px solid var(--border);
+}
+.chapter:last-child{border-bottom:none}
+.chapter span{color:var(--text)}
+.chapter input{
+  accent-color:var(--accent);
+  transform:scale(1.05);
+}
+.progress{
+  height:6px;
+  background:var(--panel-soft);
+  border-radius:6px;
+  overflow:hidden;
+  margin-top:14px;
+}
+.progress span{
+  display:block;
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--accent-dim),var(--accent));
+  transition:width .25s ease;
+}
+.schedule-item{
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  font-size:13px;
+  color:var(--muted);
+  border-bottom:1px solid var(--border);
+}
+.schedule-item:last-child{border-bottom:none}
+footer{
+  padding:22px;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+}/* ===== ADVANCED ALIEN FOOTER ===== */ .alien-footer{ background:#000; padding:28px 16px 26px; text-align:center; } .alien-line{ height:1px; width:180px; margin:0 auto 18px; background:linear-gradient(90deg,transparent,#00f6ff,transparent); box-shadow:0 0 14px rgba(0,246,255,.9); } .alien-core{ font-size:13px; letter-spacing:2px; color:#00f6ff; text-shadow: 0 0 6px rgba(0,246,255,.9), 0 0 18px rgba(0,246,255,.6), 0 0 36px rgba(0,246,255,.35); } .alien-sub{ margin-top:8px; font-size:11px; letter-spacing:1.5px; color:#00f6ff; opacity:.75; text-shadow:0 0 10px rgba(0,246,255,.6); } </style>
+
+</head>
+<body>
+  <header>
+    <h1>Solo Study Tracker</h1>
+    <p>Professional • Clean • Exam‑Focused Progress System</p>
+  </header>  <main><!-- COMMAND CENTER -->
+<div class="card">
+  <h2>🧠 COMMAND CORE</h2>
+  <div class="schedule-item"><span>Status</span><span id="status">SYSTEM ONLINE</span></div>
+  <div class="schedule-item"><span>Threat Level</span><span id="threat">LOW</span></div>
+  <div class="schedule-item"><span>Modules Completed</span><span id="modules">0</span></div>
+  <div class="schedule-item"><span>Energy Level</span><span id="energy">0%</span></div>
+</div>
+
+<!-- DAILY MISSION -->
+<div class="card">
+  <h2>⚔️ DAILY MISSION</h2>
+  <p id="missionText">Complete at least <b>3 chapters</b> today to maintain system stability.</p>
+  <div class="progress"><span id="missionBar"></span></div>
+</div>
+
+<!-- PHYSICS -->
+<div class="card">
+  <h2>📘 PHYSICS MODULE</h2>
+  <div class="subject" data-total="14">
+    <div class="chapter"><span>Electrostatics</span><input type="checkbox"></div>
+    <div class="chapter"><span>Current Electricity</span><input type="checkbox"></div>
+    <div class="chapter"><span>Moving Charges & Magnetism</span><input type="checkbox"></div>
+    <div class="chapter"><span>Magnetism & Matter</span><input type="checkbox"></div>
+    <div class="chapter"><span>EMI</span><input type="checkbox"></div>
+    <div class="chapter"><span>AC</span><input type="checkbox"></div>
+    <div class="chapter"><span>EM Waves</span><input type="checkbox"></div>
+    <div class="chapter"><span>Ray Optics</span><input type="checkbox"></div>
+    <div class="chapter"><span>Wave Optics</span><input type="checkbox"></div>
+    <div class="chapter"><span>Dual Nature</span><input type="checkbox"></div>
+    <div class="chapter"><span>Atoms</span><input type="checkbox"></div>
+    <div class="chapter"><span>Nuclei</span><input type="checkbox"></div>
+    <div class="chapter"><span>Semiconductors</span><input type="checkbox"></div>
+    <div class="chapter"><span>Communication</span><input type="checkbox"></div>
+    <div class="progress"><span></span></div>
+  </div>
+</div>
+
+<!-- CHEMISTRY -->
+<div class="card">
+  <h2>🧪 CHEMISTRY MODULE</h2>
+  <div class="subject" data-total="14">
+    <div class="chapter"><span>Solid State</span><input type="checkbox"></div>
+    <div class="chapter"><span>Solutions</span><input type="checkbox"></div>
+    <div class="chapter"><span>Electrochemistry</span><input type="checkbox"></div>
+    <div class="chapter"><span>Kinetics</span><input type="checkbox"></div>
+    <div class="chapter"><span>Surface Chemistry</span><input type="checkbox"></div>
+    <div class="chapter"><span>Metallurgy</span><input type="checkbox"></div>
+    <div class="chapter"><span>p-Block</span><input type="checkbox"></div>
+    <div class="chapter"><span>d-f Block</span><input type="checkbox"></div>
+    <div class="chapter"><span>Coordination</span><input type="checkbox"></div>
+    <div class="chapter"><span>Haloalkanes</span><input type="checkbox"></div>
+    <div class="chapter"><span>Alcohols</span><input type="checkbox"></div>
+    <div class="chapter"><span>Aldehydes</span><input type="checkbox"></div>
+    <div class="chapter"><span>Amines</span><input type="checkbox"></div>
+    <div class="chapter"><span>Biomolecules</span><input type="checkbox"></div>
+    <div class="progress"><span></span></div>
+  </div>
+</div>
+
+<!-- BIOLOGY -->
+<div class="card">
+  <h2>🌱 BIOLOGY MODULE</h2>
+  <div class="subject" data-total="16">
+    <div class="chapter"><span>Reproduction</span><input type="checkbox"></div>
+    <div class="chapter"><span>Flowering Plants</span><input type="checkbox"></div>
+    <div class="chapter"><span>Human Reproduction</span><input type="checkbox"></div>
+    <div class="chapter"><span>Reproductive Health</span><input type="checkbox"></div>
+    <div class="chapter"><span>Inheritance</span><input type="checkbox"></div>
+    <div class="chapter"><span>Molecular Genetics</span><input type="checkbox"></div>
+    <div class="chapter"><span>Evolution</span><input type="checkbox"></div>
+    <div class="chapter"><span>Human Health</span><input type="checkbox"></div>
+    <div class="chapter"><span>Food Production</span><input type="checkbox"></div>
+    <div class="chapter"><span>Microbes</span><input type="checkbox"></div>
+    <div class="chapter"><span>Biotech Principles</span><input type="checkbox"></div>
+    <div class="chapter"><span>Biotech Applications</span><input type="checkbox"></div>
+    <div class="chapter"><span>Populations</span><input type="checkbox"></div>
+    <div class="chapter"><span>Ecosystem</span><input type="checkbox"></div>
+    <div class="chapter"><span>Biodiversity</span><input type="checkbox"></div>
+    <div class="chapter"><span>Environmental Issues</span><input type="checkbox"></div>
+    <div class="progress"><span></span></div>
+  </div>
+</div>
+
+<!-- LOG SYSTEM -->
+<div class="card">
+  <h2>📡 SYSTEM LOG</h2>
+  <ul id="log" style="font-size:12px;color:#9bdcff;line-height:1.6"></ul>
+</div>
+
+  </main>  <footer>
+  <div class="alien-footer">
+    <div class="alien-line"></div>
+    <div class="alien-core">SYSTEM ACTIVE</div>
+    <div class="alien-sub" id="streakText"></div>
+  </div>
+</footer>  <script>
+    // ===== Progress + Auto Save System =====
+    document.querySelectorAll('.subject').forEach((subject, si)=>{
+      const checkboxes = subject.querySelectorAll('input');
+      const bar = subject.querySelector('.progress span');
+      const keyBase = 'subject_'+si;
+
+      // load saved state
+      checkboxes.forEach((cb,i)=>{
+        cb.checked = localStorage.getItem(keyBase+'_ch_'+i)==='1';
+      });
+
+      function update(){
+        let checked = 0;
+        checkboxes.forEach((cb,i)=>{
+          if(cb.checked){
+            checked++;
+            localStorage.setItem(keyBase+'_ch_'+i,'1');
+          } else {
+            localStorage.setItem(keyBase+'_ch_'+i,'0');
+          }
+        });
+        const total = subject.dataset.total;
+        bar.style.width = (checked/total*100)+'%';
+      }
+      update();
+      checkboxes.forEach(cb=>cb.addEventListener('change',update));
+    });
+
+    // ===== Study Streak System =====
+    const today = new Date().toDateString();
+    const last = localStorage.getItem('lastDay');
+    let streak = parseInt(localStorage.getItem('streak')||'0');
+
+    if(last !== today){
+      if(last && new Date(today) - new Date(last) === 86400000){
+        streak++;
+      } else {
+        streak = 1;
+      }
+      localStorage.setItem('lastDay',today);
+      localStorage.setItem('streak',streak);
+    }
+
+    // show streak
+    const footer = document.querySelector('footer');
+    footer.innerHTML += `<br>🔥 Study Streak: <b>${streak} Day(s)</b>`;
+  </script></body>
+</html>
